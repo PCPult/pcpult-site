@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Политика конфиденциальности — PCPult (ПК Пульт)</title>
+    <meta
+      name="description"
+      content="Какие данные обрабатывает PCPult (ПК Пульт) и облачный шлюз go.pcpult.ru, как они защищаются и как удалить свои данные."
+    />
+    <meta name="theme-color" content="#f8fafc" />
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #2563eb;
+        --ok-bg: #f0fdf4;
+        --ok-border: #bbf7d0;
+        --ok-text: #166534;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+        padding: 24px 16px 56px;
+      }
+      .wrap { max-width: 780px; margin: 0 auto; }
+      .topbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .brand { font-weight: 800; font-size: 16px; color: var(--text); text-decoration: none; }
+      .nav { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; }
+      .nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+      .nav a:hover { text-decoration: underline; }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 32px 28px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      }
+      h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.25; }
+      .meta { margin: 0 0 24px; font-size: 13px; color: var(--muted); }
+      h2 { margin: 26px 0 10px; font-size: 18px; line-height: 1.35; }
+      p, li { font-size: 15px; color: #1e293b; }
+      ul { margin: 8px 0 14px; padding-left: 22px; }
+      li { margin-bottom: 6px; }
+      .ok {
+        background: var(--ok-bg);
+        border: 1px solid var(--ok-border);
+        border-radius: 12px;
+        padding: 14px 16px;
+        font-size: 14px;
+        color: var(--ok-text);
+        margin: 18px 0;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0 18px;
+        font-size: 14px;
+      }
+      th, td {
+        text-align: left;
+        padding: 10px 12px;
+        border: 1px solid var(--border);
+        vertical-align: top;
+      }
+      th { background: #f1f5f9; font-weight: 700; color: var(--text); }
+      .foot {
+        margin-top: 22px;
+        font-size: 13px;
+        color: var(--muted);
+        text-align: center;
+      }
+      .foot a { color: var(--accent); text-decoration: none; font-weight: 600; }
+      @media (max-width: 600px) {
+        .card { padding: 22px 18px; }
+        h1 { font-size: 22px; }
+        th, td { padding: 8px; font-size: 13px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="topbar">
+        <a class="brand" href="https://pcpult.ru/">PCPult · ПК Пульт</a>
+        <div class="nav">
+          <a href="https://pcpult.ru/">Главная</a>
+          <a href="/terms.html">Пользовательское соглашение</a>
+          <a href="https://t.me/pcpult" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
+      </div>
+
+      <article class="card">
+        <h1>Политика конфиденциальности</h1>
+        <p class="meta">Редакция от 29 декабря 2026 г. · Действует для сайта pcpult.ru, программы PCPult (ПК Пульт) и облачного шлюза go.pcpult.ru.</p>
+
+        <div class="ok">
+          <strong>Главный принцип — минимум данных:</strong> мы не собираем личные файлы, пароли Windows или почты,
+          переписки, буфер обмена и скрытые скриншоты. При работе только по домашнему Wi-Fi данные вообще не покидают
+          ваш компьютер.
+        </div>
+
+        <h2>1. Какие данные обрабатываются на сервере go.pcpult.ru</h2>
+        <p>Только если вы сами активировали ключ Pro для постоянной ссылки 24/7:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Режим</th>
+              <th>Что хранится на сервере</th>
+              <th>Для чего нужно</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Базовый (всегда при Pro)</strong></td>
+              <td>Ключ Pro и срок/тариф, случайный код ссылки семьи, название и версия привязанного ПК, время последней связи, односторонний хеш пароля пульта, почта родителя (если указана).</td>
+              <td>Работа вашей персональной ссылки, проверка входа и ограничение числа привязанных ПК.</td>
+            </tr>
+            <tr>
+              <td><strong>Прямой пульт с ПК (транзитом)</strong></td>
+              <td>Не сохраняется на диске. Страницы локального пульта проходят только в оперативной памяти сервера в момент открытия.</td>
+              <td>Чтобы показать вам полный интерфейс пульта вашего компьютера удалённо.</td>
+            </tr>
+            <tr>
+              <td><strong>Офлайн-режим (опционально)</strong></td>
+              <td>Названия профилей, использованные и лимитные минуты, копилка, список заданий, краткие дневные лимиты, неотправленные команды в очереди.</td>
+              <td>Чтобы можно было посмотреть остаток и поставить команду, даже когда ПК выключен. Можно отключить в настройках программы.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h2>2. Какие данные НЕ собираются и НЕ хранятся</h2>
+        <ul>
+          <li>Содержимое ваших документов, фотографий и других файлов на компьютере.</li>
+          <li>Пароли от учётных записей Windows, браузеров, соцсетей и электронной почты.</li>
+          <li>История переписок, нажатия клавиш (кейлоггинг) и скрытая запись экрана.</li>
+          <li>Данные не передаются рекламным сетям, брокерам данных и не продаются третьим лицам.</li>
+        </ul>
+
+        <h2>3. Как защищаются данные</h2>
+        <ul>
+          <li>На Windows-компьютере настройки и токен устройства хранятся в зашифрованном виде средствами Windows (DPAPI) с ограниченными правами доступа.</li>
+          <li>Обмен между компьютером, браузером родителя и сервером идёт исключительно по шифрованному соединению <strong>HTTPS</strong>.</li>
+          <li>Пароль пульта хранится на сервере только в виде криптографического хеша (PBKDF2-SHA256 с солью); сам пароль в открытом виде в базе не записывается.</li>
+          <li>Каждая семья изолирована: чужой пользователь не может открыть ваш пульт или отправить команду на ваш ПК.</li>
+          <li>В режиме прямого подключения на вашем компьютере сохраняется собственная проверка пароля и CSRF-защита; детский лаунчер (<code>/kids</code>) для удалённого доступа полностью заблокирован.</li>
+        </ul>
+
+        <h2>4. Cookies и локальные файлы</h2>
+        <p>
+          На странице семейного пульта <code>go.pcpult.ru/p/&lt;код&gt;/</code> используются только строго необходимые
+          защищённые cookie (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code>) для поддержания
+          вашего входа в пульт. Рекламные или аналитические трекеры на пульте не используются.
+        </p>
+
+        <h2>5. Срок хранения и полное удаление данных</h2>
+        <p>
+          Служебные данные семьи хранятся на сервере, пока активен ваш ключ Pro. Очередь команд автоматически
+          переходит в статус доставленных при получении компьютером.
+        </p>
+        <p>
+          Вы можете в любой момент отвязать компьютер в настройках PCPult («Удалённый доступ» → «Отвязать ПК») или
+          отключить хранение офлайн-снимка (задания и лимиты). Для полного удаления ключа, ссылки, устройств и всех
+          записей из базы сервера напишите в поддержку — удаление выполняется полностью (каскадно из всех таблиц).
+        </p>
+
+        <h2>6. Контакты</h2>
+        <p>
+          По вопросам конфиденциальности и удаления данных: Telegram
+          <a href="https://t.me/pcpult" target="_blank" rel="noopener noreferrer">@pcpult</a>
+          или страница вопросов проекта на
+          <a href="https://github.com/PCPult/pcpult/issues" target="_blank" rel="noopener noreferrer">GitHub</a>.
+        </p>
+      </article>
+
+      <div class="foot">
+        <a href="https://pcpult.ru/">← Вернуться на pcpult.ru</a> ·
+        <a href="/terms.html">Пользовательское соглашение</a>
+      </div>
+    </div>
+  </body>
+</html>
