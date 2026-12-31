@@ -298,7 +298,7 @@ export default function App() {
                   <img
                     src="./images/landing_hero_family.webp"
                     alt="Семейный компьютер с Детским столом, ребёнок за экраном и смартфон родителя с пультом управления"
-                    className="w-full h-full object-cover object-right"
+                    className="w-full h-full object-cover object-center"
                   />
                 </div>
               </div>
