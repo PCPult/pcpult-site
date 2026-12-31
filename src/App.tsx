@@ -4,22 +4,69 @@ import {
   BookOpen,
   Check,
   ChevronDown,
+  Clock,
   Download,
   ExternalLink,
+  Gamepad2,
+  Gift,
   Globe,
+  GraduationCap,
+  LayoutGrid,
   MessageCircle,
   Moon,
+  Music,
+  Palette,
+  Power,
   Presentation,
+  QrCode,
+  Search,
   Send,
+  Settings,
   ShieldCheck,
   Smartphone,
   Sun,
+  Trophy,
+  Tv,
+  Code2,
+  Blocks,
 } from 'lucide-react';
 
+const DIRECT_DOWNLOAD_URL = 'https://go.pcpult.ru/download/PCPult-latest.zip';
 const RELEASES_URL = 'https://github.com/PCPult/pcpult/releases/latest';
 const REPO_URL = 'https://github.com/PCPult/pcpult';
 const TELEGRAM_URL = 'https://t.me/pcpult';
 const ISSUES_URL = 'https://github.com/PCPult/pcpult/issues';
+const CLOUD_PANEL_URL = 'https://go.pcpult.ru';
+
+type DemoTileCat = 'all' | 'game' | 'app' | 'url' | 'study';
+
+const DEMO_KIDS_TILES: Array<{
+  id: string;
+  title: string;
+  cat: Exclude<DemoTileCat, 'all'>;
+  label: string;
+  bg: string;
+  icon: typeof Globe;
+}> = [
+  { id: 'browser', title: 'Браузер', cat: 'url', label: 'Сайт', bg: 'from-sky-400 to-blue-600', icon: Globe },
+  { id: 'cartoons', title: 'Мультфильмы', cat: 'url', label: 'Сайт', bg: 'from-amber-400 to-orange-500', icon: Tv },
+  { id: 'uchi', title: 'Учи.ру', cat: 'study', label: 'Учёба', bg: 'from-emerald-400 to-teal-600', icon: GraduationCap },
+  { id: 'scratch', title: 'Scratch', cat: 'study', label: 'Учёба', bg: 'from-orange-400 to-amber-500', icon: Code2 },
+  { id: 'paint', title: 'Рисование', cat: 'app', label: 'Программа', bg: 'from-pink-400 to-rose-500', icon: Palette },
+  { id: 'mc', title: 'Minecraft', cat: 'game', label: 'Игра', bg: 'from-green-500 to-emerald-700', icon: Blocks },
+  { id: 'yaklass', title: 'ЯКласс', cat: 'study', label: 'Учёба', bg: 'from-teal-400 to-cyan-600', icon: BookOpen },
+  { id: 'music', title: 'Музыка', cat: 'app', label: 'Программа', bg: 'from-violet-500 to-purple-700', icon: Music },
+  { id: 'chess', title: 'Шахматы', cat: 'game', label: 'Игра', bg: 'from-indigo-400 to-blue-700', icon: Gamepad2 },
+  { id: 'books', title: 'Книги', cat: 'study', label: 'Учёба', bg: 'from-rose-400 to-red-500', icon: BookOpen },
+];
+
+const DEMO_FILTERS: Array<{ id: DemoTileCat; label: string }> = [
+  { id: 'all', label: 'Все' },
+  { id: 'game', label: 'Игры' },
+  { id: 'app', label: 'Программы' },
+  { id: 'url', label: 'Сайты' },
+  { id: 'study', label: 'Учёба' },
+];
 
 const PANEL_SECTIONS = [
   {
@@ -58,17 +105,17 @@ const QUICK_START_STEPS = [
   {
     num: '01',
     title: 'Скачайте и запустите на семейном ПК',
-    desc: 'Установка занимает пару минут и никак не затрагивает ваш собственный рабочий стол и личные файлы.',
+    desc: 'Можно запускать прямо с флешки (а после нажатия «Включить» вытащить её) или по желанию перенести окно настроек на ПК с ярлыком. Ваши личные файлы остаются нетронутыми.',
   },
   {
     num: '02',
-    title: 'Выберите профиль ребёнка',
-    desc: 'Укажите существующую учётную запись Windows (или создайте новую в один клик), задайте дневной лимит и нужные программы.',
+    title: 'Наведите камеру телефона на QR-код',
+    desc: 'На экране компьютера появится QR-код (и короткая ссылка). Просто отсканируйте его камерой смартфона, подключённого к тому же домашнему Wi-Fi.',
   },
   {
     num: '03',
-    title: 'Откройте пульт на телефоне',
-    desc: 'Подключите смартфон к домашнему Wi-Fi, откройте адрес пульта в браузере и управляйте временем без лишних споров.',
+    title: 'Управляйте прямо в браузере',
+    desc: 'Пульт откроется как обычный сайт — ничего скачивать из App Store или Google Play не нужно. Добавьте его иконкой на экран «Домой», чтобы всегда был под рукой.',
   },
 ] as const;
 
@@ -78,8 +125,8 @@ const FAQ_ITEMS = [
     a: 'Нет. Программа настраивается из вашей учётной записи администратора, но Детский стол включается только в отдельной учётной записи ребёнка. Ваши рабочие файлы, программы и привычный рабочий стол остаются полностью нетронутыми.',
   },
   {
-    q: 'Нужно ли устанавливать специальное приложение на телефон родителя?',
-    a: 'Нет. Веб-пульт открывается прямо в обычном браузере (Chrome, Safari, Firefox) на любом смартфоне или ноутбуке, подключённом к вашему домашнему Wi-Fi.',
+    q: 'Нужно ли скачивать приложение на телефон и настраивать роутер?',
+    a: 'Нет. Пульт работает прямо в обычном браузере телефона (Safari, Chrome и др.). На экране компьютера программа покажет QR-код: наведите на него камеру смартфона, подключённого к домашнему Wi-Fi, и панель управления сразу откроется. Для удобства её можно сохранить иконкой на главный экран телефона.',
   },
   {
     q: 'Что делать, если Windows при запуске показывает предупреждение безопасности (SmartScreen)?',
@@ -103,8 +150,10 @@ export default function App() {
   const [panelDark, setPanelDark] = useState(false);
   const [selectedSection, setSelectedSection] = useState<(typeof PANEL_SECTIONS)[number]['id']>('profiles');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [demoCat, setDemoCat] = useState<DemoTileCat>('all');
 
   const activeSec = PANEL_SECTIONS.find((s) => s.id === selectedSection) ?? PANEL_SECTIONS[0];
+  const visibleDemoTiles = demoCat === 'all' ? DEMO_KIDS_TILES : DEMO_KIDS_TILES.filter((t) => t.cat === demoCat);
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -177,9 +226,7 @@ export default function App() {
           </nav>
 
           <a
-            href={RELEASES_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={DIRECT_DOWNLOAD_URL}
             className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-slate-900 hover:bg-slate-800 rounded-lg transition-colors whitespace-nowrap shrink-0"
           >
             <Download className="w-3.5 h-3.5" />
@@ -211,9 +258,7 @@ export default function App() {
 
                 <div className="mt-8 flex flex-wrap items-center gap-4">
                   <a
-                    href={RELEASES_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={DIRECT_DOWNLOAD_URL}
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0"
                   >
                     <Download className="w-4 h-4" />
@@ -231,7 +276,15 @@ export default function App() {
                 </div>
                 <div className="mt-3 space-y-1 text-xs text-slate-500 max-w-lg">
                   <p>
-                    Актуальная сборка скачивается напрямую с официального GitHub Releases ({REPO_URL.replace('https://', '')}).
+                    Прямое скачивание без перехода на сторонние сайты.{' '}
+                    <a
+                      href={RELEASES_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline hover:text-slate-700 transition-colors"
+                    >
+                      Зеркало на GitHub (SHA-256)
+                    </a>
                   </p>
                   <p className="text-slate-500">
                     <span className="font-semibold text-slate-700">Подсказка при запуске:</span> если Windows покажет окно защиты SmartScreen,
@@ -283,38 +336,149 @@ export default function App() {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-6 rounded-2xl border border-slate-200 bg-white overflow-hidden">
-                <div className="p-6 lg:p-8 flex flex-col justify-center">
-                  <p className="text-xs font-semibold text-slate-500 mb-2">01. Детский стол</p>
-                  <h3 className="text-lg font-bold text-slate-900">Отдельный стол для каждого ребёнка</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                    Личные игры, программы, сайты, темы и обои. Учебные программы и сайты можно отметить флажком «Учёба»,
-                    чтобы они не тратили игровой лимит. А заметная кнопка «Выключить» внизу экрана позволяет ребёнку аккуратно выключить ПК без пароля родителя.
-                  </p>
-                  <p className="mt-4 text-xs text-slate-500">
-                    Учебные сайты <span aria-hidden="true">·</span> Без списания лимита
+              <div className="lg:col-span-2 rounded-2xl border border-slate-200 bg-white overflow-hidden flex flex-col">
+                <div className="p-6 lg:p-7 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                  <div className="max-w-xl">
+                    <p className="text-xs font-semibold text-slate-500 mb-2">01. Детский стол (живой макет — нажмите фильтр)</p>
+                    <h3 className="text-lg font-bold text-slate-900">Отдельный стол для каждого ребёнка</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                      Личные игры, программы, сайты, темы и обои. Учебные программы и сайты отмечаются флажком «Учёба»
+                      и не тратят игровой лимит, а кнопка «Выключить» позволяет ребёнку аккуратно выключить ПК без пароля родителя.
+                    </p>
+                  </div>
+                  <p className="text-xs font-medium text-emerald-700 whitespace-nowrap shrink-0">
+                    Попробуйте фильтры ниже ↓
                   </p>
                 </div>
-                <div className="min-h-[240px] bg-slate-100">
-                  <img
-                    src="./images/landing_kids_desk.jpg"
-                    alt="Монитор в детской комнате с аккуратным Детским столом"
-                    className="w-full h-full object-cover"
-                  />
+
+                {/* Интерактивный экран Детского стола */}
+                <div
+                  className="relative mx-4 mb-4 sm:mx-6 sm:mb-6 rounded-xl overflow-hidden border border-slate-700/80 shadow-lg bg-cover bg-center text-white"
+                  style={{ backgroundImage: 'url(./images/kids_desk_wallpaper.jpg)' }}
+                >
+                  <div className="absolute inset-0 bg-slate-950/35" />
+                  <div className="relative p-3.5 sm:p-4 flex flex-col gap-3">
+                    {/* Верхняя шапка Детского стола */}
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-8 h-8 rounded-lg bg-blue-600/90 border border-white/25 flex items-center justify-center shrink-0">
+                          <ShieldCheck className="w-4 h-4 text-white" />
+                        </div>
+                        <div className="min-w-0">
+                          <div className="text-xs sm:text-sm font-bold leading-tight truncate drop-shadow">
+                            Стол: Артём · <span className="text-sky-200 font-semibold">Киоск</span>
+                          </div>
+                          <div className="text-[10px] sm:text-[11px] text-white/90 tabular-nums drop-shadow">
+                            Осталось: <span className="font-bold text-emerald-300">176 мин</span> · Копилка:{' '}
+                            <span className="font-bold text-amber-300">165 мин</span>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-950/55 border border-white/20 backdrop-blur-sm text-[10px] text-white/80">
+                        <Search className="w-3 h-3" />
+                        Поиск приложений...
+                      </div>
+                    </div>
+
+                    {/* Кликабельные фильтры категорий */}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {DEMO_FILTERS.map((fl) => {
+                        const isAct = demoCat === fl.id;
+                        const cnt = fl.id === 'all' ? DEMO_KIDS_TILES.length : DEMO_KIDS_TILES.filter((t) => t.cat === fl.id).length;
+                        return (
+                          <button
+                            key={fl.id}
+                            type="button"
+                            onClick={() => setDemoCat(fl.id)}
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10.5px] font-semibold transition-all cursor-pointer border backdrop-blur-sm ${
+                              isAct
+                                ? 'bg-emerald-500/90 border-emerald-200/80 text-white shadow-sm'
+                                : 'bg-slate-950/50 border-white/20 text-white/90 hover:bg-slate-900/70'
+                            }`}
+                          >
+                            {fl.id === 'all' && <LayoutGrid className="w-3 h-3" />}
+                            <span>{fl.label}</span>
+                            <span className="px-1 rounded bg-white/20 text-[9px] tabular-nums">{cnt}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {/* Сетка стеклянных плиток */}
+                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                      {visibleDemoTiles.map((tile) => {
+                        const Icon = tile.icon;
+                        return (
+                          <div
+                            key={tile.id}
+                            className="rounded-xl bg-slate-950/45 hover:bg-slate-900/60 border border-white/20 backdrop-blur-md px-2 py-3 flex flex-col items-center justify-center text-center transition-colors min-h-[82px]"
+                          >
+                            <div className={`w-9 h-9 rounded-xl bg-gradient-to-br ${tile.bg} flex items-center justify-center shadow-sm mb-1.5`}>
+                              <Icon className="w-5 h-5 text-white" />
+                            </div>
+                            <div className="text-[11px] font-bold leading-tight text-white drop-shadow">{tile.title}</div>
+                            <div className={`text-[9px] mt-0.5 font-medium ${tile.cat === 'study' ? 'text-emerald-300' : 'text-white/75'}`}>
+                              {tile.label}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Нижняя панель с прогресс-баром, копилкой и кнопкой «Выключить» */}
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                      <div className="flex-1 min-w-[180px] flex items-center gap-3 px-3 py-2 rounded-xl bg-slate-950/55 border border-white/20 backdrop-blur-md">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center gap-1.5 text-[11px] font-bold tabular-nums">
+                            <Clock className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+                            <span>176 мин</span>
+                            <span className="text-[9.5px] font-normal text-white/75">из 180 мин</span>
+                          </div>
+                          <div className="mt-1 h-1.5 rounded-full bg-white/15 overflow-hidden">
+                            <div className="h-full w-[94%] bg-emerald-400 rounded-full" />
+                          </div>
+                        </div>
+                        <div className="pl-2.5 border-l border-white/15 flex items-center gap-1.5 shrink-0">
+                          <Trophy className="w-4 h-4 text-amber-300" />
+                          <div className="leading-tight">
+                            <div className="text-[11px] font-bold tabular-nums">165 мин</div>
+                            <div className="text-[8.5px] text-white/75">в копилке</div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-950/55 border border-white/20 backdrop-blur-md text-[10px] font-semibold">
+                        <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-500/80 text-white">
+                          <Check className="w-3 h-3" /> Мои задания
+                        </span>
+                        <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-amber-500/80 text-white">
+                          <Gift className="w-3 h-3" /> Бонусы
+                        </span>
+                        <span className="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-white/15 text-white">
+                          <Settings className="w-3 h-3" /> Родитель
+                        </span>
+                        <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-800/90 border border-white/25 text-white">
+                          <Power className="w-3 h-3" /> Выключить
+                        </span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
               <div className="p-6 lg:p-7 rounded-2xl border border-slate-200 bg-slate-50 flex flex-col justify-between">
                 <div>
                   <p className="text-xs font-semibold text-slate-500 mb-2">02. Веб-пульт по Wi-Fi</p>
-                  <h3 className="text-lg font-bold text-slate-900">Управление прямо с телефона за секунду</h3>
+                  <h3 className="text-lg font-bold text-slate-900">Отсканировал QR-код — пульт открылся</h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
-                    Не нужно ничего устанавливать на смартфон — просто откройте пульт в любом браузере дома.
-                    Добавьте минуты, проверьте задания или поставьте экран на паузу и с телефона, и с ноутбука.
+                    Никаких сложных настроек роутера, проводов и запоминания цифр: наведите камеру смартфона на QR-код на экране ПК — и пульт сразу откроется в браузере дома.
+                  </p>
+                  <p className="mt-3 text-xs leading-relaxed text-slate-500">
+                    При желании добавьте его иконкой на главный экран телефона — будет работать как обычное приложение.
                   </p>
                 </div>
                 <div className="mt-6 flex items-center gap-2 text-xs font-medium text-slate-600">
-                  <Smartphone className="w-4 h-4 text-blue-700 shrink-0" />
+                  <QrCode className="w-4 h-4 text-blue-700 shrink-0" />
                   Работает локально без подписки
                 </div>
               </div>
@@ -466,9 +630,9 @@ export default function App() {
         <section id="plans" className="bg-slate-50 border-b border-slate-200">
           <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16">
             <div className="max-w-2xl mb-10">
-              <p className="text-xs font-semibold text-blue-700 mb-2">Один проект, без переустановки</p>
+              <p className="text-xs font-semibold text-blue-700 mb-2">Одна программа для всей семьи</p>
               <h2 className="text-2xl lg:text-3xl font-bold tracking-tight text-slate-900">
-                Начните бесплатно — расширите при желании
+                Начните бесплатно, а Pro-функции откроются в ней же
               </h2>
             </div>
 
@@ -479,14 +643,14 @@ export default function App() {
                     <h3 className="text-xl font-bold text-slate-900">Free</h3>
                     <span className="text-2xl font-bold text-slate-900 tabular-nums">0 ₽ <span className="text-xs font-medium text-slate-500">навсегда</span></span>
                   </div>
-                  <p className="mt-1 text-xs text-slate-500">1 компьютер · до 2 детей · домашний Wi-Fi</p>
+                  <p className="mt-1 text-xs text-slate-500">1 компьютер · до 2 детей · домашний Wi-Fi по QR-коду</p>
                   <ul className="mt-6 space-y-2.5 text-sm text-slate-700">
                     {[
                       'Личный Детский стол и кнопка «Выключить ПК»',
                       'Лимиты будни/выходные, окна доступа и учебные исключения',
-                      'Веб-пульт с телефона в домашней сети Wi-Fi',
+                      'Веб-пульт с телефона в домашней сети Wi-Fi (вход по QR-коду)',
                       'Задания без дублей, копилка времени и штраф при пропуске',
-                      'Обновлённая контрольная панель на 5 разделов',
+                      'Работает с флешки или ставится на ПК с ярлыком по выбору',
                     ].map((line) => (
                       <li key={line} className="flex items-start gap-2.5">
                         <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
@@ -496,9 +660,7 @@ export default function App() {
                   </ul>
                 </div>
                 <a
-                  href={RELEASES_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={DIRECT_DOWNLOAD_URL}
                   className="mt-8 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors"
                 >
                   <Download className="w-4 h-4" />
@@ -509,17 +671,17 @@ export default function App() {
               <div className="p-7 rounded-2xl border border-slate-900 bg-slate-900 text-white flex flex-col justify-between">
                 <div>
                   <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="text-xl font-bold">Pro / Lifetime</h3>
-                    <span className="text-sm font-semibold text-emerald-400">Скоро</span>
+                    <h3 className="text-xl font-bold">Pro / 24/7</h3>
+                    <span className="text-sm font-semibold text-emerald-400">Доступно</span>
                   </div>
-                  <p className="mt-1 text-xs text-slate-400">Открывается ключом внутри той же программы</p>
+                  <p className="mt-1 text-xs text-slate-400">Открывается ключом прямо внутри той же программы</p>
                   <ul className="mt-6 space-y-2.5 text-sm text-slate-200">
                     {[
-                      'Больше 2 профилей детей на одном компьютере',
-                      'Управление вне дома через интернет и команды с ответами на почту',
-                      'Синхронизация лимитов между несколькими ПК',
-                      'Обновления из того же единого канала без переустановки',
-                      'Ранний доступ для участников бета-теста',
+                      'Постоянный облачный пульт вне дома (go.pcpult.ru) с телефона',
+                      'Полное управление: дети, плитки стола, задания, лимиты и активность',
+                      'Работает даже если домашний ПК сейчас выключен',
+                      'Несколько компьютеров и общий учёт времени ребёнка',
+                      'Единые обновления с сохранением всех настроек и профилей',
                     ].map((line) => (
                       <li key={line} className="flex items-start gap-2.5">
                         <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
@@ -529,13 +691,13 @@ export default function App() {
                   </ul>
                 </div>
                 <a
-                  href={TELEGRAM_URL}
+                  href={CLOUD_PANEL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-8 w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-white hover:bg-slate-100 text-slate-900 text-sm font-semibold transition-colors"
                 >
-                  <Send className="w-4 h-4" />
-                  Следить в Telegram @pcpult
+                  <Smartphone className="w-4 h-4" />
+                  Открыть облачный пульт (go.pcpult.ru)
                 </a>
               </div>
             </div>
