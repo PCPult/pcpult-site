@@ -296,9 +296,9 @@ export default function App() {
               <div className="lg:col-span-6">
                 <div className="h-full min-h-[280px] rounded-2xl overflow-hidden bg-slate-200 border border-slate-200">
                   <img
-                    src="./images/landing_hero_family.jpg"
-                    alt="Семейный компьютер с Детским столом и смартфон родителя с пультом управления"
-                    className="w-full h-full object-cover"
+                    src="./images/landing_hero_family.webp"
+                    alt="Семейный компьютер с Детским столом, ребёнок за экраном и смартфон родителя с пультом управления"
+                    className="w-full h-full object-cover object-right"
                   />
                 </div>
               </div>
